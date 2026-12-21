@@ -3,16 +3,16 @@ import java.util.Random;
 public class Simulation {
 
 	private CarGenerator cars;
-	private Tameio[] tollBooths;
+	private TollBooth[] tollBooths;
 	private int N;
 	private double totalTime;
 	private boolean randomBoothChoice;
 
 	public Simulation(int N, double[] constantTime, double[] variableTime, double lamdaCars, double totalTime, boolean randomBoothChoice) {
 		this.N = N;
-		tollBooths = new Tameio[N];
+		tollBooths = new TollBooth[N];
 		for(int i = 0; i < N; i++){
-			tollBooths[i] = new Tameio(constantTime[i], variableTime[i], totalTime);
+			tollBooths[i] = new TollBooth(constantTime[i], variableTime[i], totalTime);
 		}
 		cars = new CarGenerator(lamdaCars);
 		this.totalTime = totalTime;

@@ -1,4 +1,4 @@
-public class Tameio {
+public class TollBooth {
 
 	private double l; //cars per second
 	private double constantTime;
@@ -11,7 +11,7 @@ public class Tameio {
 
 	Queue<Double> allArrivalTimes = new Queue<>();
 
-	public Tameio(double constantTime, double variableTime, double synolikosXronos) {
+	public TollBooth(double constantTime, double variableTime, double totalTime) {
 		this.constantTime = constantTime;
 		this.variableTime = variableTime;
 		if(this.variableTime == 0) {
@@ -23,7 +23,7 @@ public class Tameio {
 		queue = 0;
 		lastTime = 0;
 		averageQueue = 0;
-		this.totalTime = synolikosXronos;
+		this.totalTime = totalTime;
 	}
 
 	public void setLamda(double l) {
