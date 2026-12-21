@@ -1,25 +1,29 @@
 public class Tameio {
 
-	private double l; //To Lamda dinetai se amaxia ana lepto
+	private double l; //cars per second
 	private double constantTime;
-	private double avgTime;
+	private double variableTime;
 	private Poisson poisson;
 	private int queue;
 	private double lastTime;
 	private double averageQueue;
-	private double synolikosXronos;
+	private double totalTime;
 
-	Queue allArrivalTimes = new Queue();
+	Queue<Double> allArrivalTimes = new Queue<>();
 
-	public Tameio(double constantTime, double avgTime, double synolikosXronos) {
+	public Tameio(double constantTime, double variableTime, double synolikosXronos) {
 		this.constantTime = constantTime;
-		this.avgTime = avgTime;
-		l = 60/(avgTime - constantTime);
+		this.variableTime = variableTime;
+		if(this.variableTime == 0) {
+			l = Double.MAX_VALUE;
+		} else {
+			l = 60/this.variableTime;
+		}
 		poisson = new Poisson(l);
 		queue = 0;
 		lastTime = 0;
 		averageQueue = 0;
-		this.synolikosXronos = synolikosXronos;
+		this.totalTime = synolikosXronos;
 	}
 
 	public void setLamda(double l) {
@@ -32,7 +36,7 @@ public class Tameio {
 	}
 
 	public double getServiceTime() {
-		return constantTime + poisson.waitTime()*60; //epistrephontai deuterolepta
+		return constantTime + poisson.waitTime()*60; //seconds
 	}
 
 	public int getQueue() {
@@ -40,16 +44,16 @@ public class Tameio {
 	}
 
 	public void addCar(double time) {
-		allArrivalTimes.add(time);
-		averageQueue += (time - lastTime)/synolikosXronos * queue;
+		allArrivalTimes.push(time);
+		averageQueue += (time - lastTime)/totalTime * queue;
 		queue++;
 		lastTime = time;
 	}
 
 	public double removeCar(double time) {
-		double waitTime = time - allArrivalTimes.getFirst();
-		allArrivalTimes.remove();
-		averageQueue += (time - lastTime)/synolikosXronos * queue;
+		double waitTime = time - allArrivalTimes.front();
+		allArrivalTimes.pop();
+		averageQueue += (time - lastTime)/totalTime * queue;
 		queue--;
 		lastTime = time;
 		return waitTime;

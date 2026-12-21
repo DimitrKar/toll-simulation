@@ -1,6 +1,6 @@
 public class CarGenerator {
 
-	private double l; //To Lamda dinetai se amaxia ana lepto
+	private double l; //cars per minute
 	private Poisson poisson;
 
 	public CarGenerator(double l) {
@@ -18,6 +18,6 @@ public class CarGenerator {
 	}
 
 	public double getNextCar() {
-		return poisson.waitTime() * 60; //epistrephontai deuterolepta
+		return poisson.waitTime() * 60; //seconds
 	}
 }

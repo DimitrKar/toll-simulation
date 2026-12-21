@@ -2,16 +2,16 @@ import java.util.Random;
 
 public class Poisson {
 
-	private double l; //O rithmos tis diadikasias poisson
-	private Random random = new Random(); //H tyxaia metavliti tis diadikasias
+	private double l; //lamda of Poisson
+	private Random random = new Random(); //The random variable
 
-	public Poisson(double l) { //O constructor
+	public Poisson(double l) { //Constructor
 		this.l = l;
 	}
 
 	public double waitTime() {
 		double waitTime;
-		double P = random.nextDouble(); //H tyxaia pithanotita tou xronou anamonis gia epomeni epityxia
+		double P = random.nextDouble(); //The random percentage of waiting time for next success
 
 		/*
 			F(x) = 1 - e^(-lx) <=> (F(x) = P)
@@ -21,7 +21,7 @@ public class Poisson {
 			x = -ln(1 - P)/l
 		*/
 
-		waitTime = - Math.log(1-P) / l; //O xronos anamonis pou antistoixei stin tyxaia pithanotita P
+		waitTime = - Math.log(1-P) / l; //The waiting time that corresponds to prcentage P
 
 		return waitTime;
 	}

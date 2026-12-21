@@ -4,10 +4,10 @@ public class PriorityQueue {
 	private double[] times = new double[MAX_N];
 	private int[] tameia = new int[MAX_N];
 	private double[] arrivalTimes = new double[MAX_N];
-	private int lastIndex;
+	private int nextIndex;
 
 	public PriorityQueue() {
-		lastIndex = 0;
+		nextIndex = 0;
 		for(int i = 0; i < MAX_N; i++) {
 			times[i] = Double.MAX_VALUE;
 			tameia[i] = Integer.MAX_VALUE;
@@ -15,91 +15,58 @@ public class PriorityQueue {
 		}
 	}
 
+	public void change(int a, int b) {
+		double tempDouble;
+		int tempInt;
+
+		tempDouble = arrivalTimes[a];
+		arrivalTimes[a] = arrivalTimes[b];
+		arrivalTimes[b] = tempDouble;
+
+		tempDouble = times[a];
+		times[a] = times[b];
+		times[b] = tempDouble;
+
+		tempInt = tameia[a];
+		tameia[a] = tameia[b];
+		tameia[b] = tempInt;
+	}
+
 	public void add(double time, int tameioIndex, double arrivalTime) {
-		int index = lastIndex++;
+		int index = nextIndex++;
 		times[index] = time;
 		tameia[index] = tameioIndex;
 		arrivalTimes[index] = arrivalTime;
 
 		while(times[(index-1)/2] > times[index]){
-
-			double tempDouble;
-			int tempInt;
-
-			tempDouble = arrivalTimes[index];
-			arrivalTimes[index] = arrivalTimes[(index-1)/2];
-			arrivalTimes[(index-1)/2] = tempDouble;
-
-			tempDouble = times[index];
-			times[index] = times[(index-1)/2];
-			times[(index-1)/2] = tempDouble;
-
-			tempInt = tameia[index];
-			tameia[index] = tameia[(index-1)/2];
-			tameia[(index-1)/2] = tempInt;
-
+			change((index-1)/2, index);
 			index = (index-1)/2;
 		}
 	}
 
 	public void pop() {
 		int index = 0;
-		double tempDouble;
-		int tempInt;
+		nextIndex--;
 
-		lastIndex--;
+		change(index, nextIndex);
 
-		tempDouble = times[index];
-		times[index] = times[lastIndex];
-		times[lastIndex] = tempDouble;
-
-		tempDouble = arrivalTimes[index];
-		arrivalTimes[index] = arrivalTimes[lastIndex];
-		arrivalTimes[lastIndex] = tempDouble;
-
-		tempInt = tameia[index];
-		tameia[index] = tameia[lastIndex];
-		tameia[lastIndex] = tempInt;
-
-		times[lastIndex] = Double.MAX_VALUE;
-		tameia[lastIndex] = Integer.MAX_VALUE;
-		arrivalTimes[lastIndex] = Double.MAX_VALUE;
+		times[nextIndex] = Double.MAX_VALUE;
+		tameia[nextIndex] = Integer.MAX_VALUE;
+		arrivalTimes[nextIndex] = Double.MAX_VALUE;
 
 		while(Math.min(times[index*2+1], times[index*2+2]) < times[index]) {
 			if(times[index*2+1] < times[index*2+2]){
-				tempDouble = times[index*2+1];
-				times[index*2+1] = times[index];
-				times[index] = tempDouble;
-
-				tempDouble = arrivalTimes[index*2+1];
-				arrivalTimes[index*2+1] = arrivalTimes[index];
-				arrivalTimes[index] = tempDouble;
-
-				tempInt = tameia[index];
-				tameia[index] = tameia[index*2+1];
-				tameia[index*2+1] = tempInt;
-
-				index = index*2 + 1;
+				change(index*2+1, index);
+				index = index*2+1;
 			}
 			else{
-				tempDouble = times[index*2+2];
-				times[index*2+2] = times[index];
-				times[index] = tempDouble;
-
-				tempDouble = arrivalTimes[index*2+2];
-				arrivalTimes[index*2+2] = arrivalTimes[index];
-				arrivalTimes[index] = tempDouble;
-
-				tempInt = tameia[index];
-				tameia[index] = tameia[index*2+2];
-				tameia[index*2+2] = tempInt;
-
-				index = index*2 + 2;
+				change(index*2+2, index);
+				index = index*2+2;
 			}
 		}
 	}
 
-	public double getTop() {
+	public double getTopTime() {
 		return times[0];
 	}
 
@@ -109,5 +76,9 @@ public class PriorityQueue {
 
 	public double getTopArrivalTime() {
 		return arrivalTimes[0];
+	}
+
+	public Triplet<Double, Integer, Double> getTop() {
+		return new Triplet<Double, Integer, Double>(times[0], tameia[0], arrivalTimes[0]);
 	}
 }

@@ -3,25 +3,25 @@ import java.util.Random;
 public class Simulation {
 
 	private CarGenerator cars;
-	private Tameio[] tameia;
+	private Tameio[] tollBooths;
 	private int N;
-	private double synolikosXronos;
-	private boolean rand;
+	private double totalTime;
+	private boolean randomBoothChoice;
 
-	public Simulation(int N, double[] constantTime, double[] avgTime, double lamdaCars, double synolikosXronos, boolean rand) {
+	public Simulation(int N, double[] constantTime, double[] variableTime, double lamdaCars, double totalTime, boolean randomBoothChoice) {
 		this.N = N;
-		tameia = new Tameio[N];
+		tollBooths = new Tameio[N];
 		for(int i = 0; i < N; i++){
-			tameia[i] = new Tameio(constantTime[i], avgTime[i], synolikosXronos);
+			tollBooths[i] = new Tameio(constantTime[i], variableTime[i], totalTime);
 		}
 		cars = new CarGenerator(lamdaCars);
-		this.synolikosXronos = synolikosXronos;
-		this.rand = rand;
+		this.totalTime = totalTime;
+		this.randomBoothChoice = randomBoothChoice;
 	}
 
 	public void runSimulation() {
 
-		double averageXronosAnamonis = 0;
+		double totalTimeWaiting = 0;
 		int carsTotal = 0;
 
 		double time = 0;
@@ -31,67 +31,54 @@ public class Simulation {
 
 		time = nextCarArrival;
 		carsTotal++;
-		int tameioChoice;
-		if(rand == true) {
-			tameioChoice = ChooseTameioRandom();
-		}
-		else {
-			tameioChoice = ChooseTameio();
-		}
-		double serviceTime = time + tameia[tameioChoice].getServiceTime();
-		serviceTimes.add(serviceTime, tameioChoice, time);
-		tameia[tameioChoice].addCar(time);
+		int tollBoothChoice;
+		tollBoothChoice = (randomBoothChoice) ? ChooseTameioRandom() : ChooseTameio();
+
+		double serviceTime = time + tollBooths[tollBoothChoice].getServiceTime();
+		serviceTimes.add(serviceTime, tollBoothChoice, time);
+		tollBooths[tollBoothChoice].addCar(time);
 
 		nextCarArrival = time + cars.getNextCar();
+		int serviceTollBooth;
 
-		int serviceTameio;
-
-		while(time < synolikosXronos) { //posa deyterolepta tha trexei
-			if(nextCarArrival < serviceTimes.getTop()) {
+		while(time < totalTime) { //the amount of virtual time our simulation will run
+			Triplet<Double, Integer, Double> top = serviceTimes.getTop();
+			if(nextCarArrival < top.first()) {
 				time = nextCarArrival;
 				carsTotal++;
-				if(rand == true) {
-					tameioChoice = ChooseTameioRandom();
-				}
-				else {
-					tameioChoice = ChooseTameio();
-				}
+				tollBoothChoice = (randomBoothChoice) ? ChooseTameioRandom() : ChooseTameio();
 
-				tameia[tameioChoice].addCar(time);
+				tollBooths[tollBoothChoice].addCar(time);
 
-				if(tameia[tameioChoice].getQueue() == 1) {
-					serviceTime = time + tameia[tameioChoice].getServiceTime();
-					serviceTimes.add(serviceTime, tameioChoice, time);
+				if(tollBooths[tollBoothChoice].getQueue() == 1) {
+					serviceTime = time + tollBooths[tollBoothChoice].getServiceTime();
+					serviceTimes.add(serviceTime, tollBoothChoice, time);
 				}
 
 				nextCarArrival = time + cars.getNextCar();
 			}
 			else {
-				time = serviceTimes.getTop();
-				serviceTameio = serviceTimes.getTopTameio();
-				double arrivalTime = serviceTimes.getTopArrivalTime();
+				time = top.first();
+				serviceTollBooth = top.second();
 				serviceTimes.pop();
 
-				averageXronosAnamonis += tameia[serviceTameio].removeCar(time);
+				totalTimeWaiting += tollBooths[serviceTollBooth].removeCar(time);
 
-				if(tameia[serviceTameio].getQueue() > 0) {
-					serviceTime = time + tameia[serviceTameio].getServiceTime();
-					serviceTimes.add(serviceTime, serviceTameio, time);
+				if(tollBooths[serviceTollBooth].getQueue() > 0) {
+					serviceTime = time + tollBooths[serviceTollBooth].getServiceTime();
+					serviceTimes.add(serviceTime, serviceTollBooth, time);
 				}
 			}
 
-
 		}
 
-		System.out.println("APOTELESMATA");
+		System.out.println("RESULTS");
 
 		for(int i = 0; i < N; i++) {
-			System.out.println("Tameio " + i + " : " + tameia[i].getAverageQueue());
+			System.out.println("Toll booth " + i + " : " + tollBooths[i].getAverageQueue() + " cars on average");
 		}
 
-		averageXronosAnamonis /= carsTotal;
-
-		System.out.println("Average xronos anamonis : " + averageXronosAnamonis);
+		System.out.println("Average waiting time : " + totalTimeWaiting/carsTotal + " seconds");
 		System.out.println();
 
 	}
@@ -99,16 +86,16 @@ public class Simulation {
 	private int ChooseTameio() {
 		int min = Integer.MAX_VALUE;
 		int counter = 0;
-		int[] minTameio = new int[N];
+		int[] minTollBooth = new int[N];
 
 		for(int i = 0; i < N; i++){
-			if(tameia[i].getQueue() < min) {
-				min = tameia[i].getQueue();
+			if(tollBooths[i].getQueue() < min) {
+				min = tollBooths[i].getQueue();
 				counter = 1;
-				minTameio[0] = i;
+				minTollBooth[0] = i;
 			}
-			else if(tameia[i].getQueue() == min) {
-				minTameio[counter] = i;
+			else if(tollBooths[i].getQueue() == min) {
+				minTollBooth[counter] = i;
 				counter++;
 			}
 		}
@@ -116,16 +103,16 @@ public class Simulation {
 		if(counter > 1) {
 			Random random = new Random();
 			int tameio = random.nextInt(counter);
-			return minTameio[tameio];
+			return minTollBooth[tameio];
 		}
 
-		return minTameio[0];
+		return minTollBooth[0];
 	}
 
 	private int ChooseTameioRandom( ){
 		Random random = new Random();
-		int tameio = random.nextInt(N);
-		return tameio;
+		int tollBooth = random.nextInt(N);
+		return tollBooth;
 	}
 }
 
