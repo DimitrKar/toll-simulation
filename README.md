@@ -23,15 +23,27 @@ mvn clean package
 ```
 
 The compiled artifact will be generated in the `target/` directory:
-`target/toll-simulation-1.0-SNAPSHOT.jar`
+`target/toll-simulation-1.0.0.jar`
 
 ## Running the Simulation
 
 Execute the packaged JAR using Java:
 
 ```bash
-java -jar target/toll-simulation-1.0-SNAPSHOT.jar
+java -jar target/toll-simulation-1.0.0.jar file.txt
 ```
+
+## file.txt
+
+It contains the input of the simulations. Format:
+- **Number of testcases**
+- **For each testcase**
+- **1) Number of toll booths**
+- **2) Variable time of each toll booth**
+- **3) Constant time of each toll booth**
+- **4) true | false (if the cars will choose randomly or the best toll booth)**
+- **5) cars' lamda**
+- **6) total time the simulation will run in seconds**
 
 ## Simulation Configuration
 
