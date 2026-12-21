@@ -55,7 +55,7 @@ public class Main {
         double totalTime = readDouble(where + ": total time");
 
         for (int i = 0; i < n; i++) {
-          if (variableTimes[i] <= 0 || constantTimes[i] < 0) {
+          if (variableTimes[i] <= 0 || constantTimes[i] <= 0) {
             throw new IllegalArgumentException(
                 where + ": booth " + (i + 1) + " needs 0 <= constant time, variable time.");
           }
