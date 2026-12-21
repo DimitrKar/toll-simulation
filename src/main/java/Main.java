@@ -6,21 +6,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Διαβάζει τα test cases από αρχείο .txt και τρέχει μία προσομοίωση για καθένα.
+ * Reads test cases from a .txt file and runs a simulation for each one.
  *
- * <p>Χρήση: {@code java -jar toll-simulation-1.0.0.jar input.txt}
+ * <p>Usage: {@code java -jar toll-simulation-1.0.0.jar input.txt}
  *
- * <p>Μορφή αρχείου (tokens χωρισμένα με κενά ή αλλαγές γραμμής, το # ξεκινά σχόλιο):
+ * <p>File format (tokens separated by spaces or newlines, # starts a comment):
  *
  * <pre>
- * T                    αριθμός test cases
- * και για κάθε test case:
- *   N                  αριθμός ταμείων
- *   v1 ... vN          μεταβλητοί χρόνοι των ταμείων (δευτερόλεπτα)
- *   c1 ... cN          σταθεροί χρόνοι των ταμείων (δευτερόλεπτα)
- *   true | false       random choice (true) ή πιο άδειο ταμείο (false)
- *   lamda              αμάξια ανά λεπτό
- *   totalTime          συνολικός χρόνος προσομοίωσης (δευτερόλεπτα)
+ * T                    number of test cases
+ * and for each test case:
+ *   N                  number of toll booths
+ *   v1 ... vN          variable service times of the toll booths (seconds)
+ *   c1 ... cN          fixed service times of the toll booths (seconds)
+ *   true | false       random choice (true) or shortest queue (false)
+ *   lamda              cars per minute
+ *   totalTime          total simulation time (seconds)
  * </pre>
  */
 public class Main {
