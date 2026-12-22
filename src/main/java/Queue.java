@@ -1,12 +1,3 @@
-/**
- * 
- * Queue
- * 
- * Generic FIFO queue backed by a circular (cyclic) array.
- * 
- * @param <T> type of elements stored in the queue
- */
-
 public class Queue<T> {
 	private static final int STANDARD_MAX_N = 1000; // if the MAX_N of queue is not specified
 	private final int MAX_N;
@@ -34,19 +25,11 @@ public class Queue<T> {
 	// If queue was full then it would throw an exception
 	// The same goes with first variable
 
-	/**
-	 * Initializes an empty queue with the default capacity ({@value #STANDARD_MAX_N}).
-	 */
 	public Queue() {
 		this(STANDARD_MAX_N);
 		// if the MAX_N is not specified then the program calls the constructor with STANDARD_MAX_N
 	}
 
-	/**
-	 * Initializes an empty queue with a custom maximum capacity.
-	 *
-	 * @param customMAX_N maximum number of elements the queue can hold
-	 */
 	@SuppressWarnings("unchecked")
 	public Queue(int customMAX_N) {
 		this.MAX_N = customMAX_N;
@@ -56,12 +39,6 @@ public class Queue<T> {
 		this.counter = 0;
 	}
 
-	/**
-	 * Appends an element to the back of the queue.
-	 *
-	 * @param n element to insert
-	 * @throws IllegalStateException if the queue is full
-	 */
 	public void push(T n) {
 		if (counter == MAX_N) { // the queue is full
 			throw new IllegalStateException("The queue is full");
@@ -71,11 +48,6 @@ public class Queue<T> {
 		counter++; // an object was added
 	}
 
-	/**
-	 * Removes the element at the front of the queue.
-	 *
-	 * @throws IllegalStateException if the queue is empty
-	 */
 	public void pop() {
 		if (counter == 0) { // the queue is empty
 			throw new IllegalStateException("The queue is empty");
@@ -85,11 +57,6 @@ public class Queue<T> {
 		counter--; // an object was removed
 	}
 
-	/**
-	 * Returns the element at the front of the queue without removing it.
-	 *
-	 * @return the front element, or {@code null} if the queue is empty
-	 */
 	public T front() {
 		if (counter != 0) { // the queue isn't empty
 			return (T) ar[first];
@@ -97,11 +64,6 @@ public class Queue<T> {
 		return null;
 	}
 
-	/**
-	 * Checks whether the queue contains no elements.
-	 *
-	 * @return {@code true} if empty, {@code false} otherwise
-	 */
 	public boolean empty() {
 		return counter == 0;
 	}

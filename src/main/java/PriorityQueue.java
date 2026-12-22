@@ -1,8 +1,3 @@
-/**
- * Array-backed min-heap priority queue storing simulation events ordered by timestamp.
- *
- */
-
 public class PriorityQueue {
 
 	final int MAX_N = 1000;
@@ -11,9 +6,6 @@ public class PriorityQueue {
 	private double[] arrivalTimes = new double[MAX_N];
 	private int nextIndex;
 
-	/**
-	 * Initializes an empty priority queue and fills backing arrays with sentinel max values.
-	 */
 	public PriorityQueue() {
 		nextIndex = 0;
 		for(int i = 0; i < MAX_N; i++) {
@@ -40,11 +32,6 @@ public class PriorityQueue {
 		tollBooths[b] = tempInt;
 	}
 
-	/**
-	 * Inserts a new event into the min-heap and restores heap order via sift-up.
-	 *
-	 * @throws IllegalStateException if the queue has reached MAX_N capacity
-	 */
 	public void add(double time, int tollBoothIndex, double arrivalTime) {
 		if(nextIndex == MAX_N) {
 			throw new IllegalStateException("The queue is full");
@@ -61,11 +48,6 @@ public class PriorityQueue {
 		}
 	}
 
-	/**
-	 * Removes the minimum-timestamp event from the root and restores heap order via sift-down.
-	 *
-	 * @throws IllegalStateException if the queue is empty
-	 */
 	public void pop() {
 		if(nextIndex == 0) {
 			throw new IllegalStateException("The queue is empty");

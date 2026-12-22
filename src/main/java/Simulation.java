@@ -1,11 +1,5 @@
 import java.util.Random;
 
-/**
- * 
- * Simulation
- * 
- * Discrete-event simulator for a multi-booth toll system.
- */
 public class Simulation {
 
 	private CarGenerator cars;
@@ -14,16 +8,6 @@ public class Simulation {
 	private double totalTime;
 	private boolean randomBoothChoice;
 
-	/**
-	 * Initializes a toll booth system simulation instance.
-	 *
-	 * @param N number of toll booths
-	 * @param variableTime per-booth variable service time component in seconds
-	 * @param constantTime per-booth constant service time component in seconds
-	 * @param lamdaCars car arrival rate in cars per minute
-	 * @param totalTime virtual simulation horizon in seconds
-	 * @param randomBoothChoice {@code true} to route cars randomly, {@code false} for shortest queue
-	 */
 	public Simulation(int N, double[] variableTime, double[] constantTime, boolean randomBoothChoice, double lamdaCars, double totalTime) {
 		this.N = N;
 		tollBooths = new TollBooth[N];
@@ -35,12 +19,6 @@ public class Simulation {
 		this.randomBoothChoice = randomBoothChoice;
 	}
 
-	/**
-	 * Executes the event-driven simulation until totalTime and prints summary metrics.
-	 *
-	 * <p>If event insertion fails with {@link IllegalStateException}, prints an instability
-	 * notice and stops early instead of completing the horizon.
-	 */
 	public double runSimulation() {
 
 		double totalTimeWaiting = 0;
