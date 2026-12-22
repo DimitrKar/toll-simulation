@@ -1,6 +1,6 @@
 # Toll Station Queue Simulation
 
-Discrete-event simulation of a toll station with several booths, written in Java. Cars arrive as a Poisson process, each booth serves its own FIFO queue, and the program reports the average time a car spends in the system and the average number of cars at each booth. The results are checked against closed-form queueing theory (see [Validation](#validation)).
+Discrete-event simulation of a toll station with several booths, written in Java. Cars arrive as a Poisson process, each booth serves its own FIFO queue, and the program reports the average time a car spends in the system and the average number of cars at each booth. 
 
 ## Model
 
