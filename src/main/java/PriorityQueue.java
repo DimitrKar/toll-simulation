@@ -5,7 +5,7 @@
 
 public class PriorityQueue {
 
-	final int MAX_N = 100;
+	final int MAX_N = 1000;
 	private double[] times = new double[MAX_N];
 	private int[] tollBooths = new int[MAX_N];
 	private double[] arrivalTimes = new double[MAX_N];

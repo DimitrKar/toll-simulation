@@ -6,7 +6,7 @@
  */
 public class TollBooth {
 
-	private double l; //cars per second
+	private double l; //cars per minute
 	private double constantTime;
 	private double variableTime;
 	private Poisson poisson;

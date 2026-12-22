@@ -8,7 +8,7 @@
  */
 
 public class Queue<T> {
-	private static final int STANDARD_MAX_N = 100; // if the MAX_N of queue is not specified
+	private static final int STANDARD_MAX_N = 1000; // if the MAX_N of queue is not specified
 	private final int MAX_N;
 	private T[] ar;
 	private int first, last, counter;

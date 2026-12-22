@@ -56,7 +56,7 @@ public class Poisson {
 	 */
 	public void setLamda(double l) {
 		if(l <= 0) {
-			throw new IllegalStateException("Lamda should be positive double");
+			throw new IllegalArgumentException("Lamda should be positive double");
 		}
 
 		this.l = l;

@@ -1,7 +1,7 @@
 public class Main {
     public static void main(String[] args) {
         int t = 4;
-        int[] N = {2, 2, 2, 2, 2};
+        int[] N = {2, 2, 2, 2};
         double[][] variableTimes = {{15, 15}, {10, 10}, {5, 5}, {0, 0}};
         double[][] constantTimes = {{0, 0}, {5, 5}, {10, 10}, {15, 15}};
         boolean[] randomChoice = {true, true, true, true};

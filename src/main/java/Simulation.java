@@ -18,8 +18,8 @@ public class Simulation {
 	 * Initializes a toll booth system simulation instance.
 	 *
 	 * @param N number of toll booths
-	 * @param constantTime per-booth constant service time component in seconds
 	 * @param variableTime per-booth variable service time component in seconds
+	 * @param constantTime per-booth constant service time component in seconds
 	 * @param lamdaCars car arrival rate in cars per minute
 	 * @param totalTime virtual simulation horizon in seconds
 	 * @param randomBoothChoice {@code true} to route cars randomly, {@code false} for shortest queue
