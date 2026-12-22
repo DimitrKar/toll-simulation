@@ -54,7 +54,7 @@ public class Simulation {
 		time = nextCarArrival;
 		carsTotal++;
 		int tollBoothChoice;
-		tollBoothChoice = (randomBoothChoice) ? ChooseTameioRandom() : ChooseTameio();
+		tollBoothChoice = (randomBoothChoice) ? ChooseBoothRandom() : ChooseBooth();
 
 		double serviceTime = time + tollBooths[tollBoothChoice].getServiceTime();
 		serviceTimes.add(serviceTime, tollBoothChoice, time);
@@ -68,7 +68,7 @@ public class Simulation {
 			if(nextCarArrival < top.first()) {
 				time = nextCarArrival;
 				carsTotal++;
-				tollBoothChoice = (randomBoothChoice) ? ChooseTameioRandom() : ChooseTameio();
+				tollBoothChoice = (randomBoothChoice) ? ChooseBoothRandom() : ChooseBooth();
 
 				try {
 					tollBooths[tollBoothChoice].addCar(time);
@@ -124,7 +124,7 @@ public class Simulation {
 		return totalTimeWaiting/carsTotal;
 	}
 
-	private int ChooseTameio() {
+	private int ChooseBooth() {
 		int min = Integer.MAX_VALUE;
 		int counter = 0;
 		int[] minTollBooth = new int[N];
@@ -150,7 +150,7 @@ public class Simulation {
 		return minTollBooth[0];
 	}
 
-	private int ChooseTameioRandom( ){
+	private int ChooseBoothRandom( ){
 		Random random = new Random();
 		int tollBooth = random.nextInt(N);
 		return tollBooth;
