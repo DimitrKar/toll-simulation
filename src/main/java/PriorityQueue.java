@@ -1,11 +1,19 @@
+/**
+ * Array-backed min-heap priority queue storing simulation events ordered by timestamp.
+ *
+ */
+
 public class PriorityQueue {
 
-	final int MAX_N = 1000;
+	final int MAX_N = 100;
 	private double[] times = new double[MAX_N];
 	private int[] tollBooths = new int[MAX_N];
 	private double[] arrivalTimes = new double[MAX_N];
 	private int nextIndex;
 
+	/**
+	 * Initializes an empty priority queue and fills backing arrays with sentinel max values.
+	 */
 	public PriorityQueue() {
 		nextIndex = 0;
 		for(int i = 0; i < MAX_N; i++) {
@@ -15,7 +23,7 @@ public class PriorityQueue {
 		}
 	}
 
-	public void change(int a, int b) {
+	public void swap(int a, int b) {
 		double tempDouble;
 		int tempInt;
 
@@ -32,23 +40,41 @@ public class PriorityQueue {
 		tollBooths[b] = tempInt;
 	}
 
-	public void add(double time, int tameioIndex, double arrivalTime) {
+	/**
+	 * Inserts a new event into the min-heap and restores heap order via sift-up.
+	 *
+	 * @throws IllegalStateException if the queue has reached MAX_N capacity
+	 */
+	public void add(double time, int tollBoothIndex, double arrivalTime) {
+		if(nextIndex == MAX_N) {
+			throw new IllegalStateException("The queue is full");
+		}
+
 		int index = nextIndex++;
 		times[index] = time;
-		tollBooths[index] = tameioIndex;
+		tollBooths[index] = tollBoothIndex;
 		arrivalTimes[index] = arrivalTime;
 
 		while(times[(index-1)/2] > times[index]){
-			change((index-1)/2, index);
+			swap((index-1)/2, index);
 			index = (index-1)/2;
 		}
 	}
 
+	/**
+	 * Removes the minimum-timestamp event from the root and restores heap order via sift-down.
+	 *
+	 * @throws IllegalStateException if the queue is empty
+	 */
 	public void pop() {
+		if(nextIndex == 0) {
+			throw new IllegalStateException("The queue is empty");
+		}
+
 		int index = 0;
 		nextIndex--;
 
-		change(index, nextIndex);
+		swap(index, nextIndex);
 
 		times[nextIndex] = Double.MAX_VALUE;
 		tollBooths[nextIndex] = Integer.MAX_VALUE;
@@ -56,11 +82,11 @@ public class PriorityQueue {
 
 		while(Math.min(times[index*2+1], times[index*2+2]) < times[index]) {
 			if(times[index*2+1] < times[index*2+2]){
-				change(index*2+1, index);
+				swap(index*2+1, index);
 				index = index*2+1;
 			}
 			else{
-				change(index*2+2, index);
+				swap(index*2+2, index);
 				index = index*2+2;
 			}
 		}

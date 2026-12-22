@@ -1,3 +1,10 @@
+/**
+ * 
+ * Triplet
+ * @param <A>
+ * @param <B>
+ * @param <C>
+ */
 public class Triplet<A, B, C> {
     private A a;
     private B b;

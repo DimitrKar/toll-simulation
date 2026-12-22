@@ -1,5 +1,11 @@
 import java.util.Random;
 
+/**
+ * 
+ * Simulation
+ * 
+ * Discrete-event simulator for a multi-booth toll system.
+ */
 public class Simulation {
 
 	private CarGenerator cars;
@@ -8,6 +14,16 @@ public class Simulation {
 	private double totalTime;
 	private boolean randomBoothChoice;
 
+	/**
+	 * Initializes a toll booth system simulation instance.
+	 *
+	 * @param N number of toll booths
+	 * @param constantTime per-booth constant service time component in seconds
+	 * @param variableTime per-booth variable service time component in seconds
+	 * @param lamdaCars car arrival rate in cars per minute
+	 * @param totalTime virtual simulation horizon in seconds
+	 * @param randomBoothChoice {@code true} to route cars randomly, {@code false} for shortest queue
+	 */
 	public Simulation(int N, double[] constantTime, double[] variableTime, double lamdaCars, double totalTime, boolean randomBoothChoice) {
 		this.N = N;
 		tollBooths = new TollBooth[N];
@@ -19,6 +35,12 @@ public class Simulation {
 		this.randomBoothChoice = randomBoothChoice;
 	}
 
+	/**
+	 * Executes the event-driven simulation until totalTime and prints summary metrics.
+	 *
+	 * <p>If event insertion fails with {@link IllegalStateException}, prints an instability
+	 * notice and stops early instead of completing the horizon.
+	 */
 	public void runSimulation() {
 
 		double totalTimeWaiting = 0;
@@ -48,11 +70,23 @@ public class Simulation {
 				carsTotal++;
 				tollBoothChoice = (randomBoothChoice) ? ChooseTameioRandom() : ChooseTameio();
 
-				tollBooths[tollBoothChoice].addCar(time);
+				try {
+					tollBooths[tollBoothChoice].addCar(time);
+				} catch (IllegalStateException e) {
+					System.out.println("RESULTS");
+					System.out.println("The simulation doesn't reach steady state; the queues blow up / grow unbounded.");
+					return;
+				}
 
 				if(tollBooths[tollBoothChoice].getQueue() == 1) {
 					serviceTime = time + tollBooths[tollBoothChoice].getServiceTime();
-					serviceTimes.add(serviceTime, tollBoothChoice, time);
+					try {
+						serviceTimes.add(serviceTime, tollBoothChoice, time);
+					} catch (IllegalStateException e) {
+						System.out.println("RESULTS");
+						System.out.println("The simulation doesn't reach steady state; the queues blow up / grow unbounded.");
+						return;
+					}
 				}
 
 				nextCarArrival = time + cars.getNextCar();
@@ -66,7 +100,13 @@ public class Simulation {
 
 				if(tollBooths[serviceTollBooth].getQueue() > 0) {
 					serviceTime = time + tollBooths[serviceTollBooth].getServiceTime();
-					serviceTimes.add(serviceTime, serviceTollBooth, time);
+					try {
+						serviceTimes.add(serviceTime, serviceTollBooth, time);
+					} catch (IllegalStateException e) {
+						System.out.println("RESULTS");
+						System.out.println("The simulation doesn't reach steady state; the queues blow up / grow unbounded.");
+						return;
+					}
 				}
 			}
 
