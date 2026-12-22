@@ -24,7 +24,7 @@ public class Simulation {
 	 * @param totalTime virtual simulation horizon in seconds
 	 * @param randomBoothChoice {@code true} to route cars randomly, {@code false} for shortest queue
 	 */
-	public Simulation(int N, double[] constantTime, double[] variableTime, double lamdaCars, double totalTime, boolean randomBoothChoice) {
+	public Simulation(int N, double[] variableTime, double[] constantTime, boolean randomBoothChoice, double lamdaCars, double totalTime) {
 		this.N = N;
 		tollBooths = new TollBooth[N];
 		for(int i = 0; i < N; i++){
@@ -41,7 +41,7 @@ public class Simulation {
 	 * <p>If event insertion fails with {@link IllegalStateException}, prints an instability
 	 * notice and stops early instead of completing the horizon.
 	 */
-	public void runSimulation() {
+	public double runSimulation() {
 
 		double totalTimeWaiting = 0;
 		int carsTotal = 0;
@@ -75,7 +75,7 @@ public class Simulation {
 				} catch (IllegalStateException e) {
 					System.out.println("RESULTS");
 					System.out.println("The simulation doesn't reach steady state; the queues blow up / grow unbounded.");
-					return;
+					return -1;
 				}
 
 				if(tollBooths[tollBoothChoice].getQueue() == 1) {
@@ -85,7 +85,7 @@ public class Simulation {
 					} catch (IllegalStateException e) {
 						System.out.println("RESULTS");
 						System.out.println("The simulation doesn't reach steady state; the queues blow up / grow unbounded.");
-						return;
+						return -1;
 					}
 				}
 
@@ -105,7 +105,7 @@ public class Simulation {
 					} catch (IllegalStateException e) {
 						System.out.println("RESULTS");
 						System.out.println("The simulation doesn't reach steady state; the queues blow up / grow unbounded.");
-						return;
+						return -1;
 					}
 				}
 			}
@@ -118,9 +118,10 @@ public class Simulation {
 			System.out.println("Toll booth " + i + " : " + tollBooths[i].getAverageQueue() + " cars on average");
 		}
 
-		System.out.println("Average waiting time : " + totalTimeWaiting/carsTotal + " seconds");
+		System.out.println("Average Time In System : " + totalTimeWaiting/carsTotal + " seconds");
 		System.out.println();
 
+		return totalTimeWaiting/carsTotal;
 	}
 
 	private int ChooseTameio() {
